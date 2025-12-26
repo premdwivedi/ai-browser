@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agent Browser</title>
+    <!-- Main Application Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <div class="top-bar">
+        <div class="nav-section">
+            <button id="back-btn" class="nav-btn" title="Back">←</button>
+            <button id="forward-btn" class="nav-btn" title="Forward">→</button>
+            <button id="reload-btn" class="nav-btn" title="Reload">↻</button>
+            <div class="url-bar-container">
+                <input type="text" id="url-input" class="url-input" placeholder="Enter URL or search...">
+            </div>
+        </div>
+        <div class="actions-section">
+            <button id="ai-chat-toggle" class="action-btn active" title="AI Chat">🤖</button>
+            <button id="workflow-toggle" class="action-btn" title="Workflows">📋</button>
+            <button id="files-toggle" class="action-btn" title="Files">📁</button>
+            <button id="settings-btn" class="action-btn" title="Settings">⚙️</button>
+        </div>
+    </div>
+
+    <!-- Tabs Bar -->
+    <div class="tabs-bar">
+        <div class="tabs-container" id="tabs-container">
+            <!-- Tabs will be dynamically added here -->
+        </div>
+        <button id="new-tab-btn" class="new-tab-btn" title="New Tab">+</button>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-container">
+        <!-- Sidebar Panels -->
+        <div id="sidebar" class="sidebar">
+            <!-- AI Chat Panel -->
+            <div id="ai-chat-panel" class="panel active">
+                <!-- Panel Header -->
+                <div class="panel-header">
+                    <button id="chat-menu-toggle" class="icon-btn" title="Toggle Menu">☰</button>
+                    <h3>AI Assistant</h3>
+                    <div class="header-actions">
+                        <button id="new-chat-btn" class="icon-btn" title="New Chat">➕</button>
+                        <button id="clear-chat" class="icon-btn" title="Clear Chat">🗑️</button>
+                    </div>
+                </div>
+
+                <!-- Main Content Wrapper -->
+                <div class="chat-content-wrapper">
+                    <!-- Backdrop overlay for sidebar -->
+                    <div id="conversation-sidebar-backdrop" class="conversation-sidebar-backdrop"></div>
+                    
+                    <!-- Conversation Sidebar (Overlay - Wexond Style) -->
+                    <div id="conversation-sidebar" class="conversation-sidebar collapsed">
+                        <div class="sidebar-header">
+                            <h4>Chat History</h4>
+                            <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Collapse">◀</button>
+                        </div>
+                        <div class="conversation-list-container">
+                            <button id="new-conversation-btn" class="new-conversation-btn">
+                                ➕ New Chat
+                            </button>
+                            <div id="conversation-list" class="conversation-list">
+                                <!-- Conversations loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div class="chat-messages-wrapper">
+                        <div id="chat-messages" class="chat-messages"></div>
+                        <div class="chat-input-container">
+                            <input type="text" id="chat-input" class="chat-input" placeholder="Type a command (e.g., 'write a test email with test subject and send it to pr')...">
+                            <button id="send-chat" class="send-btn">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workflow Panel -->
+            <div id="workflow-panel" class="panel">
+                <div class="panel-header">
+                    <h3>Workflows</h3>
+                    <button id="new-workflow" class="icon-btn" title="New Workflow">➕</button>
+                </div>
+                <div id="workflow-list" class="workflow-list">
+                    <div class="empty-state">No workflows yet. Create one to get started.</div>
+                </div>
+                <div class="workflow-controls">
+                    <button id="record-workflow" class="workflow-btn">🔴 Record</button>
+                    <button id="execute-workflow" class="workflow-btn">▶️ Execute</button>
+                </div>
+            </div>
+
+            <!-- Files Panel -->
+            <div id="files-panel" class="panel">
+                <div class="panel-header">
+                    <h3>Files</h3>
+                    <button id="refresh-files" class="icon-btn" title="Refresh">↻</button>
+                </div>
+                <div id="file-list" class="file-list">
+                    <div class="empty-state">No files generated yet.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browser View Area -->
+        <div class="browser-container" style="position: relative; z-index: 1;">
+            <div id="browser-view" class="browser-view" style="position: relative; z-index: 1;">
+                <div class="loading-overlay" id="loading-overlay">
+                    <div class="spinner"></div>
+                    <div class="loading-text">Loading...</div>
+                </div>
+                <div id="visual-overlay" class="visual-overlay"></div>
+                <!-- Action Status Indicator -->
+                <div id="action-status-indicator" class="action-status-indicator">
+                    <div class="action-status-content">
+                        <div class="action-status-spinner"></div>
+                        <div class="action-status-text">
+                            <div class="action-status-title">Processing...</div>
+                            <div class="action-status-detail"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <span id="status-text" class="status-text">Ready</span>
+        <div class="status-indicators">
+            <span id="ai-status" class="status-indicator" title="AI Status">🤖</span>
+            <span id="connection-status" class="status-indicator" title="Connection">●</span>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button id="close-settings" class="close-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>Backend URL</label>
+                    <input type="text" id="backend-url-input" value="http://localhost:8000" placeholder="Backend URL">
+                </div>
+                <div class="setting-group" id="browser-use-llm-settings" style="display: block; margin-top: 16px; padding-top: 16px; border-top: 1px solid #404040;">
+                    <h4 style="margin: 0 0 12px 0; color: #fff; font-size: 14px; font-weight: 600;">AI Agent Configuration</h4>
+                    <small id="browser-use-status" style="color: #888; margin-bottom: 12px; display: block;">Checking availability...</small>
+                    <div style="margin-bottom: 12px;">
+                        <label>LLM Provider</label>
+                        <select id="browser-use-llm-provider" class="setting-select">
+                            <option value="ChatBrowserUse">Browser Use (Default)</option>
+                            <option value="ChatOpenAI">OpenAI</option>
+                            <option value="ChatGoogle">Google (Gemini)</option>
+                            <option value="ChatAnthropic">Anthropic (Claude)</option>
+                        </select>
+                        <small style="color: #888; margin-top: 4px; display: block;">Select the LLM provider for browser automation</small>
+                    </div>
+                    <div style="margin-bottom: 12px;" id="browser-use-model-container">
+                        <label>Model</label>
+                        <select id="browser-use-llm-model" class="setting-select">
+                            <!-- Options will be populated dynamically based on selected provider -->
+                            <option value="gpt-5.1">gpt-5.1 (Latest - Most Advanced)</option>
+                        </select>
+                        <small id="browser-use-model-hint" style="color: #888; margin-top: 4px; display: block;">Select a model based on your provider choice</small>
+                    </div>
+                    <div style="margin-bottom: 12px;" id="browser-use-api-key-container">
+                        <label>API Key</label>
+                        <input type="password" id="browser-use-api-key" placeholder="Enter API key" style="width: 100%; padding: 8px; border: 1px solid #555; border-radius: 4px; background: #2a2a2a; color: #fff;">
+                        <small style="color: #888; margin-top: 4px; display: block;">Required for AI Agent. OpenAI: https://platform.openai.com/api-keys | Gemini: https://makersuite.google.com/app/apikey | Anthropic: https://console.anthropic.com/settings/keys</small>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <button id="save-settings" class="save-btn">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workflow Name Modal -->
+    <div id="workflow-name-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Save Workflow</h2>
+                <button id="close-workflow-name" class="close-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>Workflow Name</label>
+                    <input type="text" id="workflow-name-input" placeholder="Enter workflow name" autofocus>
+                    <small>Give your workflow a descriptive name</small>
+                </div>
+                <div class="setting-group">
+                    <label>Description (Optional)</label>
+                    <textarea id="workflow-description-input" placeholder="Enter workflow description" rows="3"></textarea>
+                </div>
+                <div class="setting-group" style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; padding-top: 20px; border-top: 1px solid #404040; flex-shrink: 0; position: relative; z-index: 100002;">
+                    <button id="cancel-workflow-save" class="cancel-btn" type="button">Cancel</button>
+                    <button id="confirm-workflow-save" class="save-btn" type="button">Save Workflow</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LLM Settings Modal -->
+    <div class="llmSettingsOverlay" id="llmSettingsOverlay"></div>
+    <div id="llm-settings-modal">
+        <div class="llm-settings-header">
+            <h2>LLM Configuration</h2>
+            <button class="llm-close-btn">&times;</button>
+        </div>
+
+        <div class="llm-settings-body">
+            <form id="llmSettingsForm">
+                <!-- Provider Selection -->
+                <div class="llm-form-group">
+                    <label for="llmProviderSelect">LLM Provider:</label>
+                    <select id="llmProviderSelect" required>
+                        <option value="ChatBrowserUse">Browser Use (Free)</option>
+                        <option value="ChatOpenAI">OpenAI</option>
+                        <option value="ChatGoogle">Google</option>
+                        <option value="ChatAnthropic">Anthropic</option>
+                    </select>
+                    <small>Choose your preferred LLM provider</small>
+                </div>
+
+                <!-- Model Selection -->
+                <div class="llm-form-group">
+                    <label for="llmModelSelect">Model:</label>
+                    <select id="llmModelSelect" required>
+                        <!-- Options populated by JavaScript based on provider -->
+                    </select>
+                    <small>Select the model to use</small>
+                </div>
+
+                <!-- API Key -->
+                <div class="llm-form-group">
+                    <label for="llmApiKeyInput">API Key:</label>
+                    <input 
+                        type="password" 
+                        id="llmApiKeyInput" 
+                        placeholder="Enter your API key (leave empty for Browser Use)"
+                        autocomplete="off"
+                    >
+                    <small>Your API key is stored securely</small>
+                </div>
+
+                <!-- Status Message -->
+                <div id="llmSettingsStatus" class="llm-settings-status"></div>
+
+                <!-- Buttons -->
+                <div class="llm-form-actions">
+                    <button type="submit" class="llm-btn llm-btn-primary">Save Settings</button>
+                    <button type="button" class="llm-btn llm-btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

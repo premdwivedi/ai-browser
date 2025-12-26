@@ -1,0 +1,135 @@
+{
+  "event_log": [
+    {
+      "timestamp": 0,
+      "eventType": "navigation",
+      "url": "https://gmail.com",
+      "title": "Gmail",
+      "selectorHint": ""
+    },
+    {
+      "timestamp": 1500,
+      "eventType": "click",
+      "selectorHint": "#compose | text:\"Compose\" | button.compose",
+      "url": "https://mail.google.com",
+      "title": "Gmail",
+      "tagName": "BUTTON",
+      "innerText": "Compose",
+      "id": "compose",
+      "className": "compose"
+    },
+    {
+      "timestamp": 2500,
+      "eventType": "focus",
+      "selectorHint": "[name=\"to\"]",
+      "url": "https://mail.google.com",
+      "tagName": "INPUT",
+      "inputType": "email"
+    },
+    {
+      "timestamp": 3000,
+      "eventType": "input",
+      "selectorHint": "[name=\"to\"]",
+      "value": "test@example.com",
+      "url": "https://mail.google.com",
+      "tagName": "INPUT",
+      "inputType": "email",
+      "name": "to",
+      "placeholder": "Recipients"
+    },
+    {
+      "timestamp": 4000,
+      "eventType": "focus",
+      "selectorHint": "[name=\"subjectbox\"]",
+      "url": "https://mail.google.com",
+      "tagName": "INPUT",
+      "inputType": "text"
+    },
+    {
+      "timestamp": 4500,
+      "eventType": "input",
+      "selectorHint": "[name=\"subjectbox\"]",
+      "value": "Test Email Subject",
+      "url": "https://mail.google.com",
+      "tagName": "INPUT",
+      "inputType": "text",
+      "name": "subjectbox",
+      "placeholder": "Subject"
+    },
+    {
+      "timestamp": 5500,
+      "eventType": "focus",
+      "selectorHint": "div[contenteditable=\"true\"][aria-label=\"Message Body\"]",
+      "url": "https://mail.google.com",
+      "tagName": "DIV"
+    },
+    {
+      "timestamp": 6000,
+      "eventType": "input",
+      "selectorHint": "div[contenteditable=\"true\"][aria-label=\"Message Body\"]",
+      "value": "This is a test email body with some content.",
+      "url": "https://mail.google.com",
+      "tagName": "DIV",
+      "inputType": "text"
+    },
+    {
+      "timestamp": 8000,
+      "eventType": "click",
+      "selectorHint": "div[aria-label=\"Send\"] | button.send | text:\"Send\"",
+      "url": "https://mail.google.com",
+      "title": "Gmail",
+      "tagName": "BUTTON",
+      "innerText": "Send",
+      "id": "send",
+      "className": "send"
+    }
+  ],
+  "metadata": {
+    "name": "Gmail Send Email Workflow",
+    "description": "Sends an email via Gmail compose interface",
+    "duration": 8000,
+    "instruction": "Compose and send an email",
+    "recording_method": "electron",
+    "startTime": 1700000000000,
+    "endTime": 1700000008000
+  },
+  "snapshots": [
+    {
+      "index": 0,
+      "timestamp": 0,
+      "url": "https://gmail.com",
+      "title": "Gmail"
+    },
+    {
+      "index": 1,
+      "timestamp": 1500,
+      "url": "https://mail.google.com",
+      "title": "Gmail"
+    },
+    {
+      "index": 2,
+      "timestamp": 3000,
+      "url": "https://mail.google.com",
+      "title": "Gmail"
+    },
+    {
+      "index": 3,
+      "timestamp": 4500,
+      "url": "https://mail.google.com",
+      "title": "Gmail"
+    },
+    {
+      "index": 4,
+      "timestamp": 6000,
+      "url": "https://mail.google.com",
+      "title": "Gmail"
+    },
+    {
+      "index": 5,
+      "timestamp": 8000,
+      "url": "https://mail.google.com",
+      "title": "Gmail"
+    }
+  ]
+}
+

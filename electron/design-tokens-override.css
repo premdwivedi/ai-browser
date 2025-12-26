@@ -1,0 +1,174 @@
+/*
+ * Design Tokens Override
+ * Integrates Browser Operator design system tokens into our Electron app
+ * Uses Chrome DevTools design tokens for consistent, modern UI
+ * 
+ * This file provides fallback values if Browser Operator tokens are not loaded,
+ * and maps them to our application's CSS variables
+ */
+
+/* Try to use Browser Operator tokens, with fallbacks */
+:root {
+  /* Background colors - use tokens if available, otherwise use our dark theme */
+  --app-background: var(--sys-color-base, #1e1e1e);
+  --app-surface: var(--sys-color-surface, #2d2d2d);
+  --app-surface-variant: var(--sys-color-surface-variant, #3d3d3d);
+  --app-surface-elevated: var(--sys-color-base-container-elevated, #353535);
+  
+  /* Text colors */
+  --app-text-primary: var(--sys-color-on-surface, #e0e0e0);
+  --app-text-secondary: var(--sys-color-on-surface-subtle, #999);
+  --app-text-disabled: var(--sys-color-state-disabled, rgba(224, 224, 224, 0.38));
+  
+  /* Primary colors */
+  --app-primary: var(--sys-color-primary, #007acc);
+  --app-primary-bright: var(--sys-color-primary-bright, #0099ff);
+  --app-on-primary: var(--sys-color-on-primary, #ffffff);
+  --app-tonal-container: var(--sys-color-tonal-container, rgba(0, 122, 204, 0.1));
+  
+  /* Borders and dividers */
+  --app-border: var(--sys-color-outline, #404040);
+  --app-divider: var(--sys-color-divider, #505050);
+  --app-border-subtle: var(--sys-color-neutral-outline, #606060);
+  
+  /* States */
+  --app-hover: var(--sys-color-state-hover-on-subtle, rgba(224, 224, 224, 0.06));
+  --app-hover-prominent: var(--sys-color-state-hover-on-prominent, rgba(255, 255, 255, 0.1));
+  --app-focus-ring: var(--sys-color-state-focus-ring, #007acc);
+  --app-disabled: var(--sys-color-state-disabled, rgba(224, 224, 224, 0.38));
+  --app-disabled-container: var(--sys-color-state-disabled-container, rgba(224, 224, 224, 0.12));
+  
+  /* Shadows */
+  --app-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --app-shadow-large: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --app-shadow-elevated: var(--drop-shadow-depth-3, 0 4px 8px 3px rgba(60, 64, 67, 0.15));
+  
+  /* Sizing (from design system if available) */
+  --app-border-radius: var(--sys-shape-corner-medium, 8px);
+  --app-border-radius-small: var(--sys-shape-corner-small, 4px);
+  --app-border-radius-full: var(--sys-shape-corner-full, 9999px);
+  
+  /* Spacing */
+  --app-spacing-xs: var(--sys-size-1, 4px);
+  --app-spacing-sm: var(--sys-size-2, 8px);
+  --app-spacing-md: var(--sys-size-4, 16px);
+  --app-spacing-lg: var(--sys-size-6, 24px);
+}
+
+/* Update body to use tokens */
+body {
+  background: var(--app-background);
+  color: var(--app-text-primary);
+}
+
+/* Update sidebar to use tokens */
+.sidebar {
+  background: var(--app-surface);
+  border-right: 1px solid var(--app-border);
+}
+
+/* Update panels to use tokens */
+.panel-header {
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-divider);
+}
+
+/* Update buttons to use tokens */
+button {
+  color: var(--app-text-primary);
+  transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--app-hover);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  color: var(--app-text-disabled);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Update primary buttons */
+.save-btn,
+.workflow-btn.recording {
+  background: var(--app-primary);
+  color: var(--app-on-primary);
+  border-color: var(--app-primary);
+}
+
+.save-btn:hover:not(:disabled) {
+  background: var(--app-primary-bright);
+  box-shadow: 0 4px 12px rgba(0, 122, 204, 0.3);
+}
+
+/* Update inputs to use tokens */
+input,
+textarea,
+select {
+  background: var(--app-background);
+  border: 1px solid var(--app-border);
+  color: var(--app-text-primary);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.1);
+}
+
+/* Update modal to use tokens */
+.modal {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-large);
+}
+
+/* Update chat messages */
+.chat-message {
+  background: var(--app-surface-variant);
+}
+
+.chat-message.user {
+  background: var(--app-primary);
+  color: var(--app-on-primary);
+}
+
+/* Update workflow items */
+.workflow-item {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+}
+
+.workflow-item:hover {
+  background: var(--app-hover);
+}
+
+/* Update recording indicator */
+.recording-indicator {
+  background: rgba(204, 0, 0, 0.2);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  color: #ff6666;
+}
+
+.recording-pulse {
+  background: #ff0000;
+  box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+}
+
+/* Smooth transitions using tokens */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+

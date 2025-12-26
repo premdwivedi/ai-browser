@@ -1,0 +1,22 @@
+{
+  "name": "smart-agent-browser",
+  "version": "2.0.0",
+  "description": "Smart Agent's AI-powered browser with visual intelligence",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "rebuild": "electron-rebuild -f -w",
+    "dev": "NODE_ENV=development electron . --dev",
+    "dev:win": "set NODE_ENV=development && electron . --dev"
+  },
+  "keywords": ["browser", "ai", "automation"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-rebuild": "^3.2.9"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
